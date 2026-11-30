@@ -147,6 +147,17 @@ moduleArgs@{
             khal = prev.khal.overrideAttrs (_: {
               sphinxBuilders = "html man";
             });
+            # Vizrt 原地替换了不带版本号的 v6 安装包（6.3.2.0 → 6.4.0.2，Last-Modified
+            # 2026-11-18），nixpkgs 仍钉旧哈希 → FOD hash mismatch。上游 PR #592313
+            # （正是这两行改动）未合并，先在这里钉实际版本与哈希。
+            # PR 合入并更新 flake.lock 后删掉本段。
+            ndi = prev.ndi.overrideAttrs (oa: {
+              version = "6.4.0.2";
+              src = prev.fetchurl {
+                url = oa.src.url;
+                hash = "sha256-GwZsygdtPotJpfHcf793BllnJWgH48teo4fFdBdurOY=";
+              };
+            });
             # 本仓库 nixpkgs 的额外模块包会往 $out/lib/modules/<ver>/ 写空的 dep 占位
             # 文件（与内核自带同名文件内容不同 → buildEnv 冲突；内核在 paths 首位，让内核
             # 优先，depmod 随后重建）。另外 xpad-noone 这类自定义 installPhase 的包不会安装

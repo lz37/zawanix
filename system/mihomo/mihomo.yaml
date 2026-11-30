@@ -207,7 +207,7 @@ proxy-groups:
   - name: "🇺🇸 美国中转"
     type: url-test
     include-all: true
-    filter: "(?i)美国|US|United States|🇺🇸"
+    filter: "(?i)美国|United States|🇺🇸|\\bUSA?\\b"
     exclude-filter: "(?i)Cloudflare|0\\.1倍率|节点选择|自动选择|手动切换|全球直连|香港节点|台湾节点|日本节点|新加坡节点|美国节点|韩国节点"
     # Probe endpoint is injected by patch (/proxy-groups/27/url).
     interval: 300

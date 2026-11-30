@@ -47,7 +47,8 @@
     ./systemd
   ];
   home = {
-    stateVersion = inputs.nixpkgs.lib.trivial.release;
+    stateVersion = "26.11";
+    # stateVersion = inputs.nixpkgs.lib.trivial.release;
     packages = [
       (
         let

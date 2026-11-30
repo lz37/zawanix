@@ -2,7 +2,7 @@
   description = "config of zerozawa's nix desktop";
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-master.url = "github:nixos/nixpkgs/master";
     # 只取 nvidia 610.57.04 的驱动表达式（2026-09-09 前的 new_feature）。
     # 615 在 Monster Hunter Wilds 下稳定复现 Xid 109 CTX SWITCH TIMEOUT。
