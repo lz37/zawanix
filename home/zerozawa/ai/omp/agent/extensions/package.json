@@ -2,6 +2,7 @@
   "name": "extensions",
   "private": true,
   "dependencies": {
-    "chinese-workday": "2.0.0"
+    "chinese-workday": "2.0.0",
+    "omp-antigravity-cli": "1.0.3"
   }
 }

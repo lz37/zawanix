@@ -1,3 +1,5 @@
+extensions:
+  - ~/.omp/agent/extensions/node_modules/omp-antigravity-cli
 setupVersion: 3
 memory:
   backend: hindsight
@@ -9,6 +11,7 @@ hindsight:
   recallBudget: high
   recallMaxTokens: 4096
   recallContextTurns: 3
+  reflectTimeoutMs: 300000
   recallTypes:
     - world
     - experience
@@ -46,6 +49,7 @@ task:
   agentAdvisor:
     task: "off"
   disabledAgents: []
+  enableEffort: true
 dev:
   autoqaConsent: granted
   autoqa: true

@@ -185,6 +185,9 @@ importers:
       chinese-workday:
         specifier: 2.0.0
         version: 2.0.0
+      omp-antigravity-cli:
+        specifier: 1.0.3
+        version: 1.0.3
 
   home/zerozawa/ai/omp/plugins:
     dependencies:
@@ -609,6 +612,9 @@ packages:
   modern-tar@0.7.7:
     resolution: {integrity: sha512-t9VmxaqrmANnEOBhpSDI6HD192Ge48k8vmWqQQL7hSFEqHEYwZbbsu49+aKLWZeRvFs3j1pMhXOqqF4kPlvjkQ==}
     engines: {node: '>=18.0.0'}
+
+  omp-antigravity-cli@1.0.3:
+    resolution: {integrity: sha512-IFnWV66ju/6uV+Rd6cYViFTThUr0oUJNCuQuJA+zEHFg68erzFAKzUkiM5gU84lWexJTxFxF+fDPeS6VWrSblA==}
 
   puppeteer-core@25.3.0:
     resolution: {integrity: sha512-fm+wpUr2oigH1PXZvwgATrM2tYWHMDG8ASzTEe9uukCye4X5Ldx1K5BTHPFKITrIWvQQAQ256d1NpbEveBcKjA==}
@@ -1063,6 +1069,8 @@ snapshots:
   mitt@3.0.1: {}
 
   modern-tar@0.7.7: {}
+
+  omp-antigravity-cli@1.0.3: {}
 
   puppeteer-core@25.3.0:
     dependencies:

@@ -61,13 +61,21 @@ in
         "officecli-pptx"
         "officecli-word-form"
         "officecli-xlsx"
-        "reverse-engineer-anything"
-        "litellm-image-generation"
       ];
       # Upstream path is nested; publish it as a flat skill dir.
       explicit.tdd-workflow = {
         from = "awesome";
         path = "workflow/engineering/tdd-workflow";
+      };
+      explicit."reverse-engineer-anything" = {
+        from = "rea";
+        path = "reverse-engineer-anything";
+        agents = [ "agents" ];
+      };
+      explicit."litellm-image-generation" = {
+        from = "local";
+        path = "litellm-image-generation";
+        agents = [ "agents" ];
       };
     };
     targets = {
@@ -77,6 +85,10 @@ in
       };
       claude = {
         dest = ".claude/skills";
+        structure = "link";
+      };
+      antigravity = {
+        dest = ".gemini/config/skills";
         structure = "link";
       };
     };
