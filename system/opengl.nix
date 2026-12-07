@@ -15,7 +15,7 @@ in
         clinfo
         gpu-viewer
         # 全显卡监控 (NVIDIA/AMD/Intel)
-        nvtopPackages.full
+        nvtop
         vulkan-tools
       ]
       ++ (lib.optionals hw.isNvidiaGPU [
