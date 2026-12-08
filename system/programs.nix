@@ -28,6 +28,20 @@ let
       mkdir -p $out/share
       ln -s ${dir} $out/share/${name}
     '';
+  # greetd 的 greeter 会话没有 DMS 的 IdleService，登录页长时间没人操作时屏幕一直亮着，
+  # 白时钟会在 LCD 上留下 image retention。用 swayidle 在 greeter 自己的 Hyprland 里
+  # 做 idle → DPMS off。hyprctl 由 greeter 会话的 PATH 提供（compositor 包已注入）。
+  greeterDpmsOff = pkgs.writeShellScript "dms-greeter-dpms-off" ''
+    exec hyprctl eval 'hl.dispatch(hl.dsp.dpms({action="off"}))'
+  '';
+  greeterDpmsOn = pkgs.writeShellScript "dms-greeter-dpms-on" ''
+    exec hyprctl eval 'hl.dispatch(hl.dsp.dpms({action="on"}))'
+  '';
+  greeterIdle = pkgs.writeShellScript "dms-greeter-idle" ''
+    exec ${pkgs.swayidle}/bin/swayidle -w \
+      timeout 120 ${greeterDpmsOff} \
+      resume ${greeterDpmsOn}
+  '';
 in
 {
   environment.systemPackages = [
@@ -38,6 +52,15 @@ in
     dms-greeter = {
       enable = true;
       compositor.name = "hyprland"; # Or "hyprland" or "sway"
+      # Hyprland 0.57 只认 Lua 配置；非 Lua 会被 dms-greeter 静默丢弃并退回内置配置。
+      # 这里复刻内置的 base（DMS_RUN_GREETER + 关 logo），再加 idle 看门狗。
+      compositor.customConfig = /* lua */ ''
+        hl.env("DMS_RUN_GREETER", "1")
+        hl.config({ misc = { disable_hyprland_logo = true } })
+        hl.on("hyprland.start", function()
+          hl.exec_cmd("${greeterIdle}")
+        end)
+      '';
       configHome = config.zerozawa.path.home;
       logs = {
         save = true;
