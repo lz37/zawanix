@@ -32,7 +32,7 @@ modelRoles:
   advisor: litellm/deepseek-v4.1-flash:max
   task: litellm/deepseek-v4.1-flash:max
   commit: litellm/deepseek-v4.1-flash:max
-  web: web/exa
+  web: web/parallel
   image: litellm-image/gpt-image-2
 task:
   enableLsp: true
@@ -123,8 +123,6 @@ features:
   unexpectedStopDetection: none
 retry:
   fallbackChains:
-    web:
-      - web/tavily
-      - web/brave
+    web: []
     judge:
       - local/lfm2.5-230m

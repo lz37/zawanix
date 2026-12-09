@@ -10,6 +10,7 @@
 agent/extensions/node_modules
 agent/extensions/README.md
 !agent/AGENTS.md
+!agent/APPEND_SYSTEM.md
 !agent/SYSTEM.md
 !agent/RULES.md
 !agent/config.yml
