@@ -1,5 +1,3 @@
-extensions:
-  - ~/.omp/agent/extensions/node_modules/omp-antigravity-cli
 setupVersion: 3
 memory:
   backend: hindsight
