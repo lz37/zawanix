@@ -375,7 +375,10 @@ in
             aqDrmDevices = lib.concatStringsSep ":" (
               if hasIgpu then
                 if config.zerozawa.hardware.isOculink then
-                  [ "/dev/dri/igpu" ] ++ (lib.optionals hasDgpu [ "/dev/dri/dgpu" ])
+                  # eGPU 排第一位：Hyprland 的 primary renderer = dGPU，Vulkan 客户端（mpv）
+                  # 与合成器同设备，避免跨 GPU swapchain（表现为 VK_ERROR_SURFACE_LOST_KHR）。
+                  # 没插 eGPU 时 aquamarine 会跳过缺失的 /dev/dri/dgpu，iGPU 自动成为 primary。
+                  (lib.optionals hasDgpu [ "/dev/dri/dgpu" ]) ++ [ "/dev/dri/igpu" ]
                 else
                   (lib.optionals hasDgpu [ "/dev/dri/dgpu" ])
                   ++ (lib.optionals (!hasDgpu || config.zerozawa.hardware.isLaptop) [ "/dev/dri/igpu" ])
