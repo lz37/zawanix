@@ -1844,11 +1844,11 @@
     },
     "nixpkgs_15": {
       "locked": {
-        "lastModified": 1796052521,
-        "narHash": "sha256-bUJQB423DC26pCIu4+DcBunRJwoyz7GZxKD/k/NKUjg=",
+        "lastModified": 1797024251,
+        "narHash": "sha256-9VCZAHS3oQT7vzDKhjNkBHUmtvBx/83xRaDsR0+qYyc=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "19160084b0cc42000496021458929aa1b5c34f81",
+        "rev": "5845f98838c97f955775009bea141c8e442b692c",
         "type": "github"
       },
       "original": {
@@ -2021,11 +2021,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1796883133,
-        "narHash": "sha256-DURWF6BTd60fxkcN963qKvMK4PL97qTgUAslVUo1dHs=",
+        "lastModified": 1797231254,
+        "narHash": "sha256-3WdVUYFe8QqFrCyjb9dN/yGjFq0yy/g2bV/VapfSib0=",
         "owner": "can1357",
         "repo": "oh-my-pi",
-        "rev": "466650e50829dfbc461ec28540dc2394d9cabe0f",
+        "rev": "5ab17fa19e9128932c8cf8a923704e82870fd913",
         "type": "github"
       },
       "original": {
@@ -2855,11 +2855,11 @@
         "nixpkgs": "nixpkgs_15"
       },
       "locked": {
-        "lastModified": 1796574225,
-        "narHash": "sha256-cwO49AVXL3VSHwLXCOY15k+076bmBwJIE+wAE+hLc5k=",
+        "lastModified": 1797110006,
+        "narHash": "sha256-bfOyoFGjSQyqSwW3/lSdjpfiwRcNH8yD+x17FqzxWdc=",
         "owner": "lz37",
         "repo": "nur",
-        "rev": "a576e4ee79513b5fc97e982731e02a8990611ef0",
+        "rev": "2f4c107dea19405acf8f42aafcccab10cfce502a",
         "type": "github"
       },
       "original": {
@@ -2872,11 +2872,11 @@
     "zerozawa-private": {
       "flake": false,
       "locked": {
-        "lastModified": 1795700750,
-        "narHash": "sha256-H5sLoIPUSMTvPZKJ5Z0a4OYXXpPLan0Pw/2IBwINGDE=",
+        "lastModified": 1796971015,
+        "narHash": "sha256-+dMluMiMDyQ8JQrl34UWiZGKtiqBbZjcbsGXk+hfbfw=",
         "ref": "main",
-        "rev": "1b5c0c6f8866c9f5f6b3d107d5b2f03cb18c1855",
-        "revCount": 61,
+        "rev": "cd8edb83e9193641f4afdf2e6907aac34bca854e",
+        "revCount": 63,
         "type": "git",
         "url": "ssh://git@github.com/lz37/zawanix-private"
       },

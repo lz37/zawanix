@@ -36,5 +36,5 @@ providers:
         api: openai-responses
         remoteCompaction:
           v2StreamingEnabled: true
-      gpt-6.2-astra: *litellm_responses
+      gpt-6.3-astra: *litellm_responses
       gpt-6-luna: *litellm_responses
