@@ -57,7 +57,7 @@ hl.monitor({
 hl.monitor({
     output = "desc:SAC G52 0000000000000",
     mode = "2560x1440@180.00",
-    position = "-2560x0",
+    position = "2304x0",
     scale = 1,
     bitdepth = 10,
     cm = "hdr",
