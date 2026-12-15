@@ -9,6 +9,7 @@ let
   hw = config.zerozawa.hardware;
 in
 {
+  systemd.services.nix-daemon.serviceConfig.KillMode = "control-group";
   nix = {
     package = pkgs.master.nix;
     # for nixd
@@ -33,7 +34,7 @@ in
         # 校园网 mirrorz
         #"https://mirrors.cernet.edu.cn/nix-channels/store?priority=10"
         # 上交
-        "https://mirror.sjtu.edu.cn/nix-channels/store?priority=11"
+        # "https://mirror.sjtu.edu.cn/nix-channels/store?priority=11"
         # 清华
         "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store?priority=11"
         # 中科院
