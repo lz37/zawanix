@@ -36,7 +36,7 @@
               plugins = [
                 librime-lua
                 librime-octagram
-                nur.repos.xyenon.librime-qjs
+                #nur.repos.xyenon.librime-qjs
               ];
             }).overrideAttrs
               (old: {
