@@ -28,19 +28,22 @@ in
         "big-parallel"
         "gccarch-${lib.strings.replaceStrings [ "_" ] [ "-" ] hw.amd64Microarchs}"
       ];
+      # USTC connlimit=12/IP，默认 25 并发容易触发 TCP Reset / 429；
+      # 8 并发也降低 narinfo 突发请求速率
+      http-connections = 8;
       substituters = lib.mkForce [
-        # 中科大
-        "https://mirrors.ustc.edu.cn/nix-channels/store?priority=10"
-        # 校园网 mirrorz
-        #"https://mirrors.cernet.edu.cn/nix-channels/store?priority=10"
-        # 上交
-        # "https://mirror.sjtu.edu.cn/nix-channels/store?priority=11"
-        # 清华
-        "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store?priority=11"
+        # 清华 TUNA（首选，实测 ~7.4 MB/s）
+        "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store?priority=10"
+        # 上交 SJTUG（直连后端，避免 mirror.sjtu.edu.cn 每次 302 到 ftp.sjtu.edu.cn）
+        "https://ftp.sjtu.edu.cn/nix-channels/store?priority=11"
+        # 中科大（降为备选：限流严格，容易 429/Reset）
+        "https://mirrors.ustc.edu.cn/nix-channels/store?priority=20"
+        # 校园网 mirrorz：302 跳转到成员站，本机出口会 302 到 USTC，绕不开限流
+        # "https://mirrors.cernet.edu.cn/nix-channels/store?priority=12"
         # 中科院
-        # "https://mirror.iscas.ac.cn/nix-channels/store?priority=11"
-        # 南大
-        # "https://mirror.nju.edu.cn/nix-channels/store?priority=11"
+        # "https://mirror.iscas.ac.cn/nix-channels/store?priority=12"
+        # 南大（实测部分 narinfo 404，未启用）
+        # "https://mirror.nju.edu.cn/nix-channels/store?priority=12"
         # 重庆邮电
         # "https://mirrors.cqupt.edu.cn/nix-channels/store?priority=12" # 这玩意儿有雷池 咋用？
 
@@ -60,7 +63,9 @@ in
         # "https://zed.cachix.org"
         "https://neorocks.cachix.org"
         # pkgs.nur.repos.xddxdd._meta.atticUrl
-        "https://cache.numtide.com"
+        # 其 nix-cache-info 自报 Priority: 30，高于 cache.nixos.org(40) 与 cachix(41)，
+        # 必须用 ?priority= 显式覆盖并放到最后；数值越大优先级越低。
+        "https://cache.numtide.com?priority=100"
         "https://deepseek-harness-nix.cachix.org"
         # pwndbg 官方 cache：不加这条，pwndbg 输入会退化成从源码编译 gdb
         "https://pwndbg.cachix.org"
