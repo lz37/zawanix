@@ -42,6 +42,20 @@ hl.monitor({
 })
 
 hl.monitor({
+    output = "desc:Shenzhen KTC Technology Group M27P6S",
+    mode = "3840x2160@160.00",
+    position = "2304x0",
+    scale = 1.5,
+    bitdepth = 10,
+    cm = "hdr",
+    max_luminance = 1400,
+    max_avg_luminance = 900,
+    sdr_max_luminance = 80,
+    sdr_min_luminance = 0.005,
+    vrr = 2,
+})
+
+hl.monitor({
     output = "desc:Lectron Company Ltd LECOO M2732PL GG1FF276",
     mode = "3840x2160@60.00",
     position = "0x0",
@@ -50,19 +64,6 @@ hl.monitor({
     cm = "hdr",
     max_luminance = 400,
     sdr_max_luminance = 360,
-    sdr_min_luminance = 0.005,
-    vrr = false,
-})
-
-hl.monitor({
-    output = "desc:SAC G52 0000000000000",
-    mode = "2560x1440@180.00",
-    position = "2304x0",
-    scale = 1,
-    bitdepth = 10,
-    cm = "hdr",
-    max_luminance = 300,
-    sdr_max_luminance = 300,
     sdr_min_luminance = 0.005,
     vrr = false,
 })
