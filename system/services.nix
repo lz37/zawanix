@@ -2,18 +2,40 @@
   lib,
   pkgs,
   config,
+  inputs,
   ...
 }:
 let
   hw = config.zerozawa.hardware;
   host = config.zerozawa.host;
+  weLayerdBase = inputs.we-layerd.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  weLayerdPackage = pkgs.symlinkJoin {
+    name = "we-layerd-gpu-gui";
+    paths = [ weLayerdBase ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      rm -f $out/bin/we-gui
+      makeWrapper ${weLayerdBase}/bin/we-gui $out/bin/we-gui \
+        --prefix LD_LIBRARY_PATH : "${
+          lib.makeLibraryPath [
+            pkgs.vulkan-loader
+            pkgs.libglvnd
+          ]
+        }"
+    '';
+  };
 in
 {
-  # we-layerd 只装不用：上游 Aromatic05/we-layerd#65 未修（Intel Arc 上 scene 竖条纹花屏；
-  # 本机 Arc B390/PTL 实测 video 也整屏透明）。修好后删掉这行，让它随服务自动启动。
-  systemd.user.services.we-layerd.wantedBy = lib.mkForce [ ];
+  # 仅 ThinkBook 按 OCuLink 模式决定是否自启动：无 OCuLink 的 Arc 内显模式保持不启动；
+  # 其他主机不覆盖上游默认。
+  systemd.user.services.we-layerd.wantedBy = lib.mkIf (
+    config.networking.hostName == "zawanix-thinkbook"
+  ) (lib.mkForce (lib.optionals hw.isOculink [ "graphical-session.target" ]));
   services = {
-    we-layerd.enable = true;
+    we-layerd = {
+      enable = true;
+      package = weLayerdPackage;
+    };
     hardware.openrgb = {
       enable = host.isGameMachine && !hw.isLaptop;
       motherboard =

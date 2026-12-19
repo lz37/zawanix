@@ -44,6 +44,7 @@
     ./zed
     ./openbox
     ./wallpapers
+    ./we-layerd.nix
     ./systemd
   ];
   home = {
