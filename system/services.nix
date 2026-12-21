@@ -26,11 +26,23 @@ let
   };
 in
 {
-  # 仅 ThinkBook 按 OCuLink 模式决定是否自启动：无 OCuLink 的 Arc 内显模式保持不启动；
-  # 其他主机不覆盖上游默认。
-  systemd.user.services.we-layerd.wantedBy = lib.mkIf (
-    config.networking.hostName == "zawanix-thinkbook"
-  ) (lib.mkForce (lib.optionals hw.isOculink [ "graphical-session.target" ]));
+  systemd = {
+    user = {
+      services = {
+        we-layerd = {
+          # 仅 ThinkBook 按 OCuLink 模式决定是否自启动：无 OCuLink 的 Arc 内显模式保持不启动；
+          # 其他主机不覆盖上游默认。
+          wantedBy = lib.mkIf (config.networking.hostName == "zawanix-thinkbook") (
+            lib.mkForce (lib.optionals hw.isOculink [ "graphical-session.target" ])
+          );
+          # 必须等 graphical-session.target 到达后再启动：uwsm 在 target 之前
+          # 通过 wayland-session-waitenv 才把 WAYLAND_DISPLAY 导入 systemd 环境，
+          # 否则会以 “failed to connect to Wayland display” 空跑。
+          after = [ "graphical-session.target" ];
+        };
+      };
+    };
+  };
   services = {
     we-layerd = {
       enable = true;
