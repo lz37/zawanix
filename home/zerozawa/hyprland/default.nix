@@ -29,6 +29,7 @@ in
     brightnessctl
     kdePackages.qt6ct
     wev
+    wlr-randr
   ];
 
   home.activation.deployHyprConfig = lib.hm.dag.entryBefore [ "writeBoundary" ] /* bash */ ''

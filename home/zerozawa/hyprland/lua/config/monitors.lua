@@ -52,7 +52,7 @@ hl.monitor({
     max_avg_luminance = 900,
     sdr_max_luminance = 80,
     sdr_min_luminance = 0.005,
-    vrr = 2,
+    vrr = false,
 })
 
 hl.monitor({
