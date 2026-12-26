@@ -6,7 +6,7 @@
 {
   # may needed for skills
   environment.systemPackages =
-    (with pkgs.master; [
+    (with pkgs; [
       # cli
       inputs.nix-bun.packages.${pkgs.stdenv.hostPlatform.system}.bun
       uv
@@ -38,7 +38,7 @@
       efm-langserver
       yt-dlp
     ])
-    ++ (with pkgs.llm-agents; [
+    ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       spec-kit
       codegraph
       apm
@@ -62,51 +62,58 @@
     ++ [
       # nogpu: 强制 cudaSupport=false，所有 python 包走 hydra 缓存的 CPU derivation；
       # 否则 N 卡主机上 onnxruntime/triton 等会变成无缓存的 CUDA variant，触发长时间源码编译
-      (pkgs.nogpu.python3.withPackages (
-        ps: with ps; [
-          # reverse engineering
-          pwntools
-          pyelftools
-          unicorn
-          # office 文档解析
-          python-docx
-          openpyxl
-          python-pptx
-          xlrd
-          pyxlsb
-          odfpy
-          mammoth
-          markitdown
-          striprtf
-          # pdf
-          pypdf
-          pdf2image
-          pdfplumber
-          pymupdf
-          # 图像 / OCR / 语音
-          pillow
-          pytesseract
-          faster-whisper
-          # web / 文本处理
-          httpx
-          beautifulsoup4
-          lxml
-          markdownify
-          orjson
-          pyyaml
-          pydantic
-          jinja2
-          rich
-          typer
-          tabulate
-          rapidfuzz
-          charset-normalizer
-          python-magic
-          # 数据分析
-          numpy
-          pandas
-          matplotlib
-        ]
-      ))
+      (
+        (pkgs.nogpu.python3.withPackages (
+          ps: with ps; [
+            # reverse engineering
+            pwntools
+            pyelftools
+            unicorn
+            # office 文档解析
+            python-docx
+            openpyxl
+            python-pptx
+            xlrd
+            pyxlsb
+            odfpy
+            mammoth
+            markitdown
+            striprtf
+            # pdf
+            pypdf
+            pdf2image
+            pdfplumber
+            pymupdf
+            # 图像 / OCR / 语音
+            pillow
+            pytesseract
+            faster-whisper
+            # web / 文本处理
+            httpx
+            beautifulsoup4
+            lxml
+            markdownify
+            orjson
+            pyyaml
+            pydantic
+            jinja2
+            rich
+            typer
+            tabulate
+            rapidfuzz
+            charset-normalizer
+            python-magic
+            # 数据分析
+            numpy
+            pandas
+            matplotlib
+          ]
+        )).overrideAttrs
+          (old: {
+            passthru = (old.passthru or { }) // {
+              doc = pkgs.nogpu.python3DocPatched;
+            };
+          })
+      )
     ];
 }

@@ -2,8 +2,7 @@
   description = "config of zerozawa's nix desktop";
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
-    nixpkgs-master.url = "github:nixos/nixpkgs/master";
+    nixpkgs-multiverse.url = "github:fzakaria/nixpkgs-multiverse";
     # 只取 nvidia 610.57.04 的驱动表达式（2026-09-09 前的 new_feature）。
     # 615 在 Monster Hunter Wilds 下稳定复现 Xid 109 CTX SWITCH TIMEOUT。
     home-manager = {
@@ -64,22 +63,18 @@
     };
     zerozawa-nur.url = "github:lz37/nur/main";
     nix_version_search_cli.url = "github:jeff-hykin/nix_version_search_cli";
-    quickshell = {
-      url = "git+https://git.outfoxxed.me/quickshell/quickshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     dankMaterialShell = {
-      url = "github:AvengeMedia/DankMaterialShell";
+      url = "github:duxlabs-dev/dux-shell";
       inputs = {
         nixpkgs.follows = "nixpkgs";
       };
     };
     dms-plugin-registry = {
-      url = "github:AvengeMedia/dms-plugin-registry";
+      url = "github:duxlabs-dev/dux-plugin-registry";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dank-greeter = {
-      url = "github:AvengeMedia/dank-greeter";
+      url = "github:duxlabs-dev/dux-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix4vscode = {
@@ -259,9 +254,7 @@
           devenv.shells.default = {
             name = "zawanix";
             packages = [
-              (import inputs.nixpkgs-stable {
-                inherit system;
-              }).lux-cli
+              pkgs.lux-cli
             ];
             languages = {
               javascript = {

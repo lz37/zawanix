@@ -11,7 +11,7 @@ in
 {
   systemd.services.nix-daemon.serviceConfig.KillMode = "control-group";
   nix = {
-    package = pkgs.master.nix;
+    package = pkgs.nix;
     # for nixd
     extraOptions = /* ini */ ''
       access-tokens = github.com=${config.zerozawa.github.access-token.pat}

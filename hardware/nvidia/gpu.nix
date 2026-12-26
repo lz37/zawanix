@@ -51,7 +51,7 @@ lib.mkIf hw.isNvidiaGPU {
 
     nvidiaSettings = true;
 
-    branch = "new_feature";
+    branch = "production";
 
     prime = {
       offload = {

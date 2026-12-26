@@ -2,28 +2,11 @@
   lib,
   pkgs,
   config,
-  inputs,
   ...
 }:
 let
   hw = config.zerozawa.hardware;
   host = config.zerozawa.host;
-  weLayerdBase = inputs.we-layerd.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  weLayerdPackage = pkgs.symlinkJoin {
-    name = "we-layerd-gpu-gui";
-    paths = [ weLayerdBase ];
-    nativeBuildInputs = [ pkgs.makeWrapper ];
-    postBuild = ''
-      rm -f $out/bin/we-gui
-      makeWrapper ${weLayerdBase}/bin/we-gui $out/bin/we-gui \
-        --prefix LD_LIBRARY_PATH : "${
-          lib.makeLibraryPath [
-            pkgs.vulkan-loader
-            pkgs.libglvnd
-          ]
-        }"
-    '';
-  };
 in
 {
   systemd = {
@@ -46,7 +29,6 @@ in
   services = {
     we-layerd = {
       enable = true;
-      package = weLayerdPackage;
     };
     hardware.openrgb = {
       enable = host.isGameMachine && !hw.isLaptop;
@@ -61,8 +43,8 @@ in
     };
     scx-loader = {
       enable = true;
-      package = pkgs.master.scx-loader;
-      schedsPackages = [ pkgs.master.scx.rustscheds ];
+      package = pkgs.scx-loader;
+      schedsPackages = [ pkgs.scx.rustscheds ];
       # scx_loader 1.1.2 拒绝空配置；仅设置模式可保持配置有效且不自动启动调度器。
       config = {
         default_mode = "Auto";

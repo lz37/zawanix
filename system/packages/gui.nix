@@ -15,10 +15,10 @@ in
     blueman
     burpsuite
     nogpu.thunderbird
-    master.qq
+    qq
     wiliwili
     telegram-desktop
-    (master.feishu.override {
+    (feishu.override {
       commandLineArgs = ''
         "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}"
       '';
@@ -27,7 +27,7 @@ in
     (patchDesktop wechat "wechat" "^Exec=wechat %U"
       "Exec=env XIM=fcitx GTK_IM_MODULE=fcitx QT_IM_MODULE=fcitx XMODIFIERS=@im=fcitx wechat %U"
     )
-    master.wemeet
+    wemeet
     scrcpy
     rio
     # office
@@ -44,7 +44,7 @@ in
           old.cmakeFlags;
     }))
     feishin
-    stable.gimp3
+    gimp3
     pinta
     vlc
     dbeaver-bin

@@ -145,7 +145,7 @@ let
       command = lib.getExe nur.repos.zerozawa.context-mode;
     };
     codegraph = {
-      command = lib.getExe llm-agents.codegraph;
+      command = lib.getExe inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codegraph;
       args = [
         "serve"
         "--mcp"
