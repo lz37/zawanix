@@ -64,6 +64,7 @@ select-url-test: &select-url-test
   type: select
   proxies: &select-proxies-url-test
     - "🚀 节点选择"
+    - 👤 个人节点
     - ♻️ 自动选择
     - "🇭🇰 香港节点"
     - "🇹🇼 台湾节点"
@@ -80,6 +81,7 @@ proxy-groups:
     <<: *select-url-test
     proxies:
       - ♻️ 自动选择
+      - 👤 个人节点
       - "🇭🇰 香港节点"
       - "🇹🇼 台湾节点"
       - "🇯🇵 日本节点"
@@ -88,9 +90,7 @@ proxy-groups:
       - "🇰🇷 韩国节点"
       - "🚀 手动切换"
       - "🎯 全球直连"
-  - name: "🐈‍⬛ GitHub"
-    <<: *select-url-test
-  - name: "🐟 docker"
+  - name: "💻 develop"
     <<: *select-url-test
   - name: "💬 即时通讯"
     <<: *select-url-test
@@ -99,21 +99,7 @@ proxy-groups:
   - name: "🤖 AI海外"
     <<: *select-url-test
     proxies:
-      - AI落地
-      - ♻️ 自动选择
-      - "🚀 节点选择"
-      - "🇭🇰 香港节点"
-      - "🇹🇼 台湾节点"
-      - "🇯🇵 日本节点"
-      - "🇸🇬 新加坡节点"
-      - "🇺🇸 美国节点"
-      - "🇰🇷 韩国节点"
-      - "🚀 手动切换"
-      - "🎯 全球直连"
-  - name: "🤖 AI海外严格"
-    <<: *select-url-test
-    proxies:
-      - AI落地
+      - 👤 个人节点
       - ♻️ 自动选择
       - "🚀 节点选择"
       - "🇭🇰 香港节点"
@@ -128,6 +114,7 @@ proxy-groups:
     <<: *select-url-test
     proxies:
       - "🚀 节点选择"
+      - 👤 个人节点
       - ♻️ 自动选择
       - "🇭🇰 香港节点"
       - "🇹🇼 台湾节点"
@@ -146,18 +133,21 @@ proxy-groups:
       - "🇹🇼 台湾节点"
       - "🇸🇬 新加坡节点"
       - "🇺🇸 美国节点"
+      - 👤 个人节点
   - name: "📺 国内媒体"
     <<: *select-url-test
     proxies:
       - "🎯 全球直连"
       - "🇹🇼 台湾节点"
       - "🇭🇰 香港节点"
+      - 👤 个人节点
   - name: "🛒 国外电商"
     <<: *select-url-test
   - name: "🇬 谷歌服务"
     <<: *select-url-test
     proxies:
       - "🚀 节点选择"
+      - 👤 个人节点
       - ♻️ 自动选择
       - "🇭🇰 香港节点"
       - "🇹🇼 台湾节点"
@@ -201,28 +191,32 @@ proxy-groups:
     filter: "(?i)韩|Korea|🇰🇷"
   - name: ♻️ 自动选择
     <<: *url-smart-common
+    proxies:
+      - 👤 个人节点
   - name: "🚀 手动切换"
     type: select
     include-all: true
+    proxies:
+      - 👤 个人节点
   - name: "🇺🇸 美国中转"
     type: url-test
     include-all: true
     filter: "(?i)美国|United States|🇺🇸|\\bUSA?\\b"
     exclude-filter: "(?i)Cloudflare|0\\.1倍率|节点选择|自动选择|手动切换|全球直连|香港节点|台湾节点|日本节点|新加坡节点|美国节点|韩国节点"
-    # Probe endpoint is injected by patch (/proxy-groups/27/url).
+    # Probe endpoint is injected by patch (/proxy-groups/25/url).
     interval: 300
     tolerance: 50
-  - name: AI落地
+  - name: 👤 个人节点
     type: url-test
-    # Landing node names are injected via patch (/proxy-groups/28/proxies).
+    # Landing node names are injected via patch (/proxy-groups/26/proxies).
     proxies: []
     url: https://cp.cloudflare.com/generate_204
     interval: 180
     tolerance: 50
 rules:
-  - "DOMAIN-REGEX,^.*-pa\\.googleapis\\.com$,🤖 AI海外严格"
-  - "DOMAIN-SUFFIX,generativelanguage.googleapis.com,🤖 AI海外严格"
-  - "DOMAIN-SUFFIX,antigravity.google,🤖 AI海外严格"
+  - "DOMAIN-REGEX,^.*-pa\\.googleapis\\.com$,🤖 AI海外"
+  - "DOMAIN-SUFFIX,generativelanguage.googleapis.com,🤖 AI海外"
+  - "DOMAIN-SUFFIX,antigravity.google,🤖 AI海外"
   #- PROCESS-NAME,lucky,🎯 全球直连
   - "GEOSITE,private,🎯 全球直连"
   - "GEOIP,private,🎯 全球直连,no-resolve"
@@ -242,7 +236,6 @@ rules:
   - "GEOSITE,flatpak,🚀 节点选择"
   - "GEOSITE,google-play@cn,🎯 全球直连"
   - "GEOSITE,google-cn,🇬 谷歌服务"
-  - "GEOSITE,npmjs,🎯 全球直连"
   - "GEOSITE,category-games@cn,🎯 全球直连"
   - "GEOSITE,category-game-accelerator-cn,🎯 全球直连"
   - "GEOSITE,abema,🇯🇵 日本节点"
@@ -262,12 +255,13 @@ rules:
   - "RULE-SET,friDay,🇹🇼 台湾节点"
   - "GEOSITE,category-communication,💬 即时通讯"
   - "GEOSITE,category-social-media-!cn,🌐 社交媒体"
-  - "GEOSITE,openai,🤖 AI海外严格"
-  - "GEOSITE,anthropic,🤖 AI海外严格"
-  - "GEOSITE,google-gemini,🤖 AI海外严格"
+  - "GEOSITE,openai,🤖 AI海外"
+  - "GEOSITE,anthropic,🤖 AI海外"
+  - "GEOSITE,google-gemini,🤖 AI海外"
   - "GEOSITE,category-ai-!cn,🤖 AI海外"
-  - "GEOSITE,docker,🐟 docker"
-  - "GEOSITE,github,🐈‍⬛ GitHub"
+  - "GEOSITE,category-dev,💻 develop"
+  - "GEOSITE,nixos,💻 develop"
+  - "DOMAIN-SUFFIX,numtide.com,💻 develop"
   - "GEOSITE,category-speedtest,🚀 测速工具"
   - "GEOSITE,apple-cn,🎯 全球直连"
   - "GEOSITE,apple,🍎 苹果服务"
@@ -343,7 +337,6 @@ dns:
       - https://1.12.12.12/dns-query # 腾讯 DoH
     "geosite:category-public-tracker": *direct-dns
     "geosite:google-play@cn": *direct-dns
-    "geosite:npmjs": *direct-dns
     "geosite:category-games@cn": *direct-dns
     "geosite:category-game-accelerator-cn": *direct-dns
     "geosite:category-communication":
@@ -352,10 +345,7 @@ dns:
     "geosite:category-social-media-!cn":
       - "https://1.1.1.1/dns-query#🌐 社交媒体"
       - "https://8.8.8.8/dns-query#🌐 社交媒体"
-    "geosite:openai,anthropic,google-gemini":
-      - "https://1.1.1.1/dns-query#🤖 AI海外严格"
-      - "https://8.8.8.8/dns-query#🤖 AI海外严格"
-    "geosite:category-ai-!cn":
+    "geosite:openai,anthropic,google-gemini,category-ai-!cn":
       - "https://1.1.1.1/dns-query#🤖 AI海外"
       - "https://8.8.8.8/dns-query#🤖 AI海外"
     # E-IX ships its own resolvers; public DNS returns different addresses for
@@ -366,12 +356,12 @@ dns:
       - "https://zone.rlose.com:39933/api-query"
       - "https://radar.rlose.com/api-query"
     "+.usfoo.com": *eix-dns
-    "geosite:docker":
-      - "https://1.1.1.1/dns-query#🐟 docker"
-      - "https://8.8.8.8/dns-query#🐟 docker"
-    "geosite:github":
-      - "https://1.1.1.1/dns-query#🐈‍⬛ GitHub"
-      - "https://8.8.8.8/dns-query#🐈‍⬛ GitHub"
+    "geosite:category-dev,nixos,npmjs,github,docker":
+      - "https://1.1.1.1/dns-query#💻 develop"
+      - "https://8.8.8.8/dns-query#💻 develop"
+    "+.numtide.com":
+      - "https://1.1.1.1/dns-query#💻 develop"
+      - "https://8.8.8.8/dns-query#💻 develop"
     "geosite:category-speedtest":
       - "https://1.1.1.1/dns-query#🚀 测速工具"
       - "https://8.8.8.8/dns-query#🚀 测速工具"
