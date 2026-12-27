@@ -232,7 +232,6 @@ rules:
   - "GEOSITE,piratebay,🚀 节点选择"
   - "GEOSITE,nyaa,🚀 节点选择"
   - "GEOSITE,1337x,🚀 节点选择"
-  - "GEOSITE,flatpak,🚀 节点选择"
   - "GEOSITE,google-play@cn,🎯 全球直连"
   - "GEOSITE,google-cn,🇬 谷歌服务"
   - "GEOSITE,category-games@cn,🎯 全球直连"
