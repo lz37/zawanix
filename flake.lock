@@ -2883,11 +2883,11 @@
     "zerozawa-private": {
       "flake": false,
       "locked": {
-        "lastModified": 1796971015,
-        "narHash": "sha256-+dMluMiMDyQ8JQrl34UWiZGKtiqBbZjcbsGXk+hfbfw=",
+        "lastModified": 1798377362,
+        "narHash": "sha256-F7kBC1rcCgSaQrhDaGVYL4Ab0H2A+nMVjR9ei/8nEKI=",
         "ref": "main",
-        "rev": "cd8edb83e9193641f4afdf2e6907aac34bca854e",
-        "revCount": 63,
+        "rev": "f3442ef84b3b7ea1c1d3c6f199a5b34dd3c84127",
+        "revCount": 64,
         "type": "git",
         "url": "ssh://git@github.com/lz37/zawanix-private"
       },

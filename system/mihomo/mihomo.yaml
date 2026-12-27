@@ -228,7 +228,7 @@ rules:
   - "GEOIP,private,🎯 全球直连,no-resolve"
   - "PROCESS-NAME,tailscale,🎯 全球直连"
   - "PROCESS-NAME,tailscaled,🎯 全球直连"
-  - "PROCESS-NAME,zerotier-one,🎯 全球直连"
+  - "PROCESS-NAME,netbird,🎯 全球直连"
   - "AND,((NETWORK,UDP),(DST-PORT,123)),🎯 全球直连"
   # STUN bypasses the proxy; it is not blocked.
   - "DST-PORT,3478,🎯 全球直连"

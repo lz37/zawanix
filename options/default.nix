@@ -179,10 +179,7 @@ in
       tavily-mcp.apiKey = str;
       brave-mcp.apiKey = str;
       zhihu-mcp.apiKey = str;
-      zerotier = {
-        id = str;
-        netmask = str;
-      };
+      netbird.managementHost = str;
       hindsight = {
         url = str;
         token = str;
