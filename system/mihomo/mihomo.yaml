@@ -215,8 +215,6 @@ proxy-groups:
     tolerance: 50
 rules:
   - "DOMAIN-REGEX,^.*-pa\\.googleapis\\.com$,🤖 AI海外"
-  - "DOMAIN-SUFFIX,generativelanguage.googleapis.com,🤖 AI海外"
-  - "DOMAIN-SUFFIX,antigravity.google,🤖 AI海外"
   #- PROCESS-NAME,lucky,🎯 全球直连
   - "GEOSITE,private,🎯 全球直连"
   - "GEOIP,private,🎯 全球直连,no-resolve"
@@ -227,8 +225,9 @@ rules:
   # STUN bypasses the proxy; it is not blocked.
   - "DST-PORT,3478,🎯 全球直连"
   - "GEOSITE,category-stun,🎯 全球直连"
-  # Tracker endpoints stay direct; PT/index sites use the proxy.
+  # Tracker endpoints stay direct; PT/index sites classify by GeoIP (CN direct, foreign proxy).
   - "GEOSITE,category-public-tracker,🎯 全球直连"
+  - "AND,((GEOSITE,category-pt),(GEOIP,cn)),🎯 全球直连"
   - "GEOSITE,category-pt,🚀 节点选择"
   - "GEOSITE,piratebay,🚀 节点选择"
   - "GEOSITE,nyaa,🚀 节点选择"
@@ -255,12 +254,8 @@ rules:
   - "RULE-SET,friDay,🇹🇼 台湾节点"
   - "GEOSITE,category-communication,💬 即时通讯"
   - "GEOSITE,category-social-media-!cn,🌐 社交媒体"
-  - "GEOSITE,openai,🤖 AI海外"
-  - "GEOSITE,anthropic,🤖 AI海外"
-  - "GEOSITE,google-gemini,🤖 AI海外"
   - "GEOSITE,category-ai-!cn,🤖 AI海外"
   - "GEOSITE,category-dev,💻 develop"
-  - "GEOSITE,nixos,💻 develop"
   - "DOMAIN-SUFFIX,numtide.com,💻 develop"
   - "GEOSITE,category-speedtest,🚀 测速工具"
   - "GEOSITE,apple-cn,🎯 全球直连"
@@ -345,7 +340,7 @@ dns:
     "geosite:category-social-media-!cn":
       - "https://1.1.1.1/dns-query#🌐 社交媒体"
       - "https://8.8.8.8/dns-query#🌐 社交媒体"
-    "geosite:openai,anthropic,google-gemini,category-ai-!cn":
+    "geosite:category-ai-!cn":
       - "https://1.1.1.1/dns-query#🤖 AI海外"
       - "https://8.8.8.8/dns-query#🤖 AI海外"
     # E-IX ships its own resolvers; public DNS returns different addresses for
@@ -356,7 +351,7 @@ dns:
       - "https://zone.rlose.com:39933/api-query"
       - "https://radar.rlose.com/api-query"
     "+.usfoo.com": *eix-dns
-    "geosite:category-dev,nixos,npmjs,github,docker":
+    "geosite:category-dev":
       - "https://1.1.1.1/dns-query#💻 develop"
       - "https://8.8.8.8/dns-query#💻 develop"
     "+.numtide.com":
@@ -407,9 +402,10 @@ dns:
     "geosite:steam,category-games":
       - "https://1.1.1.1/dns-query#🎮 游戏平台"
       - "https://8.8.8.8/dns-query#🎮 游戏平台"
-    "geosite:category-pt,piratebay,nyaa,1337x,flatpak,gfw,geolocation-!cn":
+    "geosite:piratebay,nyaa,1337x,flatpak,gfw,geolocation-!cn":
       - "https://1.1.1.1/dns-query#🚀 节点选择"
       - "https://8.8.8.8/dns-query#🚀 节点选择"
+    "geosite:category-pt": *direct-dns
     "geosite:cn": *direct-dns
   nameserver:
     - "https://1.1.1.1/dns-query#🐟 漏网之鱼"
