@@ -52,7 +52,7 @@ url-test-common: &url-test-common
   type: url-test
   include-all: true
   tolerance: 20
-  interval: 150
+  interval: 300
 url-smart-common: &url-smart-common
   <<: *url-test-common
   uselightgbm: true
@@ -146,8 +146,8 @@ proxy-groups:
   - name: "🇬 谷歌服务"
     <<: *select-url-test
     proxies:
-      - "🚀 节点选择"
       - 👤 个人节点
+      - "🚀 节点选择"
       - ♻️ 自动选择
       - "🇭🇰 香港节点"
       - "🇹🇼 台湾节点"
@@ -207,19 +207,16 @@ proxy-groups:
     interval: 300
     tolerance: 50
   - name: 👤 个人节点
-    type: url-test
-    # Landing node names are injected via patch (/proxy-groups/26/proxies).
+    type: fallback
+    # Probe endpoint and landing node names are injected by patch
+    # (/proxy-groups/26/url, /proxy-groups/26/proxies).
     proxies: []
-    url: https://cp.cloudflare.com/generate_204
-    interval: 180
-    tolerance: 50
+    interval: 300
 rules:
   - "DOMAIN-REGEX,^.*-pa\\.googleapis\\.com$,🤖 AI海外"
   #- PROCESS-NAME,lucky,🎯 全球直连
   - "GEOSITE,private,🎯 全球直连"
   - "GEOIP,private,🎯 全球直连,no-resolve"
-  - "PROCESS-NAME,tailscale,🎯 全球直连"
-  - "PROCESS-NAME,tailscaled,🎯 全球直连"
   - "PROCESS-NAME,netbird,🎯 全球直连"
   - "AND,((NETWORK,UDP),(DST-PORT,123)),🎯 全球直连"
   # STUN bypasses the proxy; it is not blocked.
@@ -315,33 +312,24 @@ unified-delay: true
 find-process-mode: strict
 profile:
   store-selected: true
-  store-fake-ip: true
 dns:
   enable: true
+  enhanced-mode: redir-host
   ipv6: true
   listen: 0.0.0.0:7874
   prefer-h3: false
   respect-rules: false
   use-hosts: true
-  # Resolve each policy through the same selector used by its application traffic.
-  # Foreign policies race two clients; regional groups do not fan out together.
+  # Sniffer recovers the domain for TLS/HTTP/QUIC and the proxy node resolves
+  # it again; keep dedicated resolvers only for direct targets and for rules
+  # whose GEOIP judgment needs an unpoisoned answer.
   nameserver-policy:
-    "geosite:category-stun": &direct-dns
+    # Direct/CN lists share one domestic resolver; all other domains use the
+    # default proxy resolver below.
+    "geosite:category-stun,private,category-public-tracker,google-play@cn,category-games@cn,category-game-accelerator-cn,category-speedtest,apple-cn,microsoft@cn,onedrive,xiaomi,category-entertainment-cn,steam@cn":
+      &direct-dns
       - https://223.5.5.5/dns-query # 阿里 DoH
       - https://1.12.12.12/dns-query # 腾讯 DoH
-    "geosite:category-public-tracker": *direct-dns
-    "geosite:google-play@cn": *direct-dns
-    "geosite:category-games@cn": *direct-dns
-    "geosite:category-game-accelerator-cn": *direct-dns
-    "geosite:category-communication":
-      - "https://1.1.1.1/dns-query#💬 即时通讯"
-      - "https://8.8.8.8/dns-query#💬 即时通讯"
-    "geosite:category-social-media-!cn":
-      - "https://1.1.1.1/dns-query#🌐 社交媒体"
-      - "https://8.8.8.8/dns-query#🌐 社交媒体"
-    "geosite:category-ai-!cn":
-      - "https://1.1.1.1/dns-query#🤖 AI海外"
-      - "https://8.8.8.8/dns-query#🤖 AI海外"
     # E-IX ships its own resolvers; public DNS returns different addresses for
     # both its node hostnames and (after the 2026-09-25 upgrade) potentially its
     # subscription endpoint, so route both through these. The proxy-node slot
@@ -350,65 +338,14 @@ dns:
       - "https://zone.rlose.com:39933/api-query"
       - "https://radar.rlose.com/api-query"
     "+.usfoo.com": *eix-dns
-    "geosite:category-dev":
-      - "https://1.1.1.1/dns-query#💻 develop"
-      - "https://8.8.8.8/dns-query#💻 develop"
-    "+.numtide.com":
-      - "https://1.1.1.1/dns-query#💻 develop"
-      - "https://8.8.8.8/dns-query#💻 develop"
-    "geosite:category-speedtest":
-      - "https://1.1.1.1/dns-query#🚀 测速工具"
-      - "https://8.8.8.8/dns-query#🚀 测速工具"
-    "geosite:apple-cn": *direct-dns
-    "geosite:apple":
-      - "https://1.1.1.1/dns-query#🍎 苹果服务"
-      - "https://8.8.8.8/dns-query#🍎 苹果服务"
-    "geosite:microsoft@cn": *direct-dns
-    "geosite:onedrive": *direct-dns
-    "geosite:microsoft":
-      - "https://1.1.1.1/dns-query#Ⓜ️ 微软服务"
-      - "https://8.8.8.8/dns-query#Ⓜ️ 微软服务"
-    "geosite:xiaomi": *direct-dns
-    "geosite:google-cn,googlefcm,google":
-      - "https://1.1.1.1/dns-query#🇬 谷歌服务"
-      - "https://8.8.8.8/dns-query#🇬 谷歌服务"
-    "geosite:dmm,abema,tver,unext,niconico,radiko":
-      - "https://1.1.1.1/dns-query#🇯🇵 日本节点"
-      - "https://8.8.8.8/dns-query#🇯🇵 日本节点"
-    "rule-set:HuluJP":
-      - "https://1.1.1.1/dns-query#🇯🇵 日本节点"
-      - "https://8.8.8.8/dns-query#🇯🇵 日本节点"
-    "geosite:category-porn":
-      - "https://1.1.1.1/dns-query#🌏 非日本节点"
-      - "https://8.8.8.8/dns-query#🌏 非日本节点"
-    "geosite:tiktok":
-      - "https://1.1.1.1/dns-query#🎶 TikTok"
-      - "https://8.8.8.8/dns-query#🎶 TikTok"
-    "geosite:bahamut,kktv,litv,hamivideo,catchplay,pchome,momo":
-      - "https://1.1.1.1/dns-query#🇹🇼 台湾节点"
-      - "https://8.8.8.8/dns-query#🇹🇼 台湾节点"
-    "rule-set:LineTV,TaiWanGood,friDay":
-      - "https://1.1.1.1/dns-query#🇹🇼 台湾节点"
-      - "https://8.8.8.8/dns-query#🇹🇼 台湾节点"
-    "geosite:category-entertainment-cn": *direct-dns
-    "geosite:category-entertainment": &global-media-dns
-      - "https://1.1.1.1/dns-query#🎬 流媒体"
-      - "https://8.8.8.8/dns-query#🎬 流媒体"
-    "geosite:amazon,category-ecommerce":
-      - "https://1.1.1.1/dns-query#🛒 国外电商"
-      - "https://8.8.8.8/dns-query#🛒 国外电商"
-    "geosite:steam@cn": *direct-dns
-    "geosite:steam,category-games":
-      - "https://1.1.1.1/dns-query#🎮 游戏平台"
-      - "https://8.8.8.8/dns-query#🎮 游戏平台"
-    "geosite:piratebay,nyaa,1337x,flatpak,gfw,geolocation-!cn":
+    # GEOSITE,category-pt is judged by GEOIP,cn, so it needs an unpoisoned IP.
+    "geosite:category-pt":
       - "https://1.1.1.1/dns-query#🚀 节点选择"
       - "https://8.8.8.8/dns-query#🚀 节点选择"
-    "geosite:category-pt": *direct-dns
     "geosite:cn": *direct-dns
   nameserver:
-    - "https://1.1.1.1/dns-query#🐟 漏网之鱼"
-    - "https://8.8.8.8/dns-query#🐟 漏网之鱼"
+    - "https://1.1.1.1/dns-query#🚀 节点选择"
+    - "https://8.8.8.8/dns-query#🚀 节点选择"
   default-nameserver:
     - https://223.5.5.5/dns-query # 阿里 DoH
     - https://1.12.12.12/dns-query # 腾讯 DoH
@@ -421,13 +358,7 @@ dns:
   # other provider keeps the public resolvers above.
   proxy-server-nameserver-policy:
     "+.eixcloud.com": *eix-dns
-    "+.nchc.cc":
-      - https://223.5.5.5/dns-query
-      - https://1.12.12.12/dns-query
-      - https://doh.dns.sb/dns-query
-      - https://dns.cloudflare.com/dns-query
-      - https://dns.twnic.tw/dns-query
-      - https://8.8.4.4/dns-query
+    "+.nchc.cc": *direct-dns
 sniffer:
   enable: true
   override-destination: true
@@ -440,28 +371,25 @@ sniffer:
       ports:
         - 443
         - 8443
-        - 6969
-        - 1337
-        - 2710
     HTTP:
       ports:
         - 80
         - 8080-8888
-        - 6969
-        - 1337
-        - 2710
-      override-destination: true
   skip-domain:
+    - geosite:private
+    - +.lan
+    - +.local
+    - +.home.arpa
     - Mijia Cloud
     - dlg.io.mi.com
     - +.push.apple.com
+  # Private destination ranges are injected by patch (/sniffer/skip-dst-address).
   force-dns-mapping: true
   parse-pure-ip: true
   force-domain:
     - geosite:github
     - geosite:category-public-tracker
-    - geosite:category-stun
-    - +.v2ex.com
+    - geosite:category-pt
 tun:
   stack: system
   auto-route: true
