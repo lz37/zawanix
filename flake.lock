@@ -2866,11 +2866,11 @@
         "nixpkgs": "nixpkgs_15"
       },
       "locked": {
-        "lastModified": 1798300112,
-        "narHash": "sha256-1ZmWNgVseW2DnXHVVB0Fh5PDQ/XTOhaTo6KsAhXQhv4=",
+        "lastModified": 1798378050,
+        "narHash": "sha256-5TKx617GmwzHHJA7niB6D9Y2qUjvNnu51MT3aRQ4yTQ=",
         "owner": "lz37",
         "repo": "nur",
-        "rev": "e3033d1d59c56e50fc2f4405c5263f2b0518e9ef",
+        "rev": "56a55d25572e4b4efaa7ebfca3cdc3f07af62d98",
         "type": "github"
       },
       "original": {
